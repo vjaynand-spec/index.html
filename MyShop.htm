@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Laxmi Venkateshwara Engineering Works – Pumpset Service, Repair & VARSHA Motor Dealer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1a4f8a;
+      --blue-d:  #0f3260;
+      --orange:  #e87722;
+      --orange-d:#c45f10;
+      --gray-bg: #f4f6f9;
+      --text:    #2c2c2c;
+      --light:   #ffffff;
+    }
+
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); line-height: 1.6; }
+
+    /* -- NAV -- */
+    header {
+      background: var(--blue-d);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    nav {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 44px; height: 44px; background: var(--orange);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { fill: white; width: 26px; height: 26px; }
+    .logo-text { font-size: 1.35rem; font-weight: 700; color: white; letter-spacing: .5px; }
+    .logo-text span { color: var(--orange); }
+
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav a {
+      color: #cdd8e8; text-decoration: none; font-size: .95rem;
+      padding: 6px 14px; border-radius: 4px; transition: background .2s, color .2s;
+    }
+    nav a:hover { background: rgba(255,255,255,.1); color: white; }
+    .nav-cta {
+      background: var(--orange) !important; color: white !important;
+      font-weight: 600; padding: 8px 18px !important;
+    }
+    .nav-cta:hover { background: var(--orange-d) !important; }
+
+    /* -- HERO -- */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-d) 0%, var(--blue) 60%, #2a6db5 100%);
+      color: white; text-align: center;
+      padding: 100px 24px 90px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 18px; position: relative; }
+    .hero h1 span { color: var(--orange); }
+    .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 36px; opacity: .9; position: relative; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn {
+      display: inline-block; padding: 14px 32px; border-radius: 6px;
+      font-size: 1rem; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-d); }
+    .btn-outline { border: 2px solid white; color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    /* -- BADGES -- */
+    .badges {
+      background: var(--blue);
+      padding: 18px 24px;
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    }
+    .badge { color: #cce0ff; font-size: .88rem; display: flex; align-items: center; gap: 6px; }
+    .badge svg { fill: var(--orange); width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* -- SECTIONS -- */
+    section { padding: 80px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      text-align: center; margin-bottom: 56px;
+    }
+    .section-title h2 {
+      font-size: 2rem; font-weight: 700; color: var(--blue-d); margin-bottom: 10px;
+    }
+    .section-title p { color: #555; max-width: 560px; margin: 0 auto; }
+    .section-title .underline {
+      width: 56px; height: 4px; background: var(--orange);
+      margin: 12px auto 0; border-radius: 2px;
+    }
+
+    /* -- SERVICES -- */
+    #services { background: var(--gray-bg); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: white; border-radius: 12px; padding: 32px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid var(--orange);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .service-icon {
+      width: 52px; height: 52px; background: #fff4e6; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    }
+    .service-icon svg { fill: var(--orange); width: 28px; height: 28px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--blue-d); }
+    .service-card p { font-size: .93rem; color: #666; }
+
+    /* -- WHY US -- */
+    #why { background: white; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center;
+    }
+    .why-item {}
+    .why-num {
+      font-size: 2.4rem; font-weight: 800; color: var(--orange); line-height: 1;
+    }
+    .why-item h4 { font-size: 1rem; font-weight: 700; margin: 6px 0 6px; color: var(--blue-d); }
+    .why-item p { font-size: .88rem; color: #666; }
+
+    /* -- PROCESS -- */
+    #process { background: var(--gray-bg); }
+    .steps {
+      display: flex; flex-wrap: wrap; gap: 0; justify-content: center;
+      position: relative;
+    }
+    .step {
+      flex: 1 1 200px; max-width: 220px; text-align: center; padding: 24px 16px;
+      position: relative;
+    }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--blue); color: white;
+      font-size: 1.3rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; position: relative; z-index: 1;
+    }
+    .step::after {
+      content: '?'; position: absolute; top: 38px; right: -10px;
+      font-size: 1.4rem; color: var(--orange); line-height: 1;
+    }
+    .step:last-child::after { display: none; }
+    .step h4 { font-weight: 700; font-size: .97rem; color: var(--blue-d); margin-bottom: 6px; }
+    .step p { font-size: .85rem; color: #666; }
+
+    /* -- TESTIMONIALS -- */
+    #testimonials { background: var(--blue-d); color: white; }
+    #testimonials .section-title h2 { color: white; }
+    #testimonials .section-title p { color: #aac4e8; }
+    .test-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+    }
+    .test-card {
+      background: rgba(255,255,255,.08); border-radius: 12px; padding: 28px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .stars { color: var(--orange); font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .test-card p { font-size: .93rem; color: #cddff5; margin-bottom: 18px; line-height: 1.7; }
+    .test-author { font-weight: 700; color: white; }
+    .test-role { font-size: .82rem; color: #8ab0d8; }
+
+    /* -- BRANDS -- */
+    #brands { background: white; padding: 50px 24px; }
+    #brands .section-title { margin-bottom: 36px; }
+    .brands-row {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+    }
+    .brand-pill {
+      background: var(--gray-bg); border: 1px solid #dde4ef;
+      border-radius: 50px; padding: 10px 26px;
+      font-size: .9rem; font-weight: 600; color: var(--blue-d);
+    }
+
+    /* -- CONTACT -- */
+    #contact { background: var(--gray-bg); }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    @media (max-width: 720px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; color: var(--blue-d); margin-bottom: 20px; }
+    .contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .c-icon {
+      width: 42px; height: 42px; background: var(--blue); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .c-icon svg { fill: white; width: 20px; height: 20px; }
+    .c-label { font-size: .8rem; color: #888; text-transform: uppercase; letter-spacing: .5px; }
+    .c-val { font-weight: 600; color: var(--text); }
+    .emergency-badge {
+      background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px;
+      padding: 14px 18px; margin-top: 24px; display: flex; align-items: center; gap: 10px;
+    }
+    .emergency-badge .e-dot { width: 10px; height: 10px; border-radius: 50%; background: #f44336; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+    .emergency-badge p { font-size: .88rem; font-weight: 600; color: #7d5800; }
+
+    /* Form */
+    form { background: white; border-radius: 12px; padding: 36px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    form h3 { font-size: 1.2rem; font-weight: 700; color: var(--blue-d); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:500px){ .form-row{grid-template-columns:1fr;} }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-size: .85rem; font-weight: 600; color: #444; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 14px; border: 1.5px solid #dde4ef;
+      border-radius: 6px; font-size: .93rem; color: var(--text);
+      transition: border-color .2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%; padding: 13px; background: var(--orange); color: white;
+      border: none; border-radius: 6px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-submit:hover { background: var(--orange-d); }
+
+    /* -- FOOTER -- */
+    footer {
+      background: #0a1e38; color: #8ab0d8; text-align: center;
+      padding: 32px 24px; font-size: .88rem;
+    }
+    footer strong { color: white; }
+    footer a { color: var(--orange); text-decoration: none; }
+
+    /* -- MOBILE NAV -- */
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 2rem; }
+      nav ul { display: none; }
+      .badges { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <span class="logo-text">Sri Laxmi <span>Venkateshwara</span> Engg.</span>
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Sri Laxmi <span>Venkateshwara</span><br/>Engineering Works</h1>
+  <p>Expert Pumpset Service & Repair · Authorised Dealer for <strong style="color:var(--orange)">VARSHA Motors</strong> · Fast, reliable & affordable service for all pumpset types. We come to you!</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn btn-primary">?? Book a Service</a>
+    <a href="tel:+919618128705" class="btn btn-outline">?? Call Now</a>
+  </div>
+</section>
+
+<!-- BADGES -->
+<div class="badges">
+  <div class="badge">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+    Licensed & Insured Technicians
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg>
+    Same-Day Emergency Repairs
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    Doorstep Service Available
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    90-Day Service Warranty
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Comprehensive repair and maintenance solutions for every type of pumpset</p>
+      <div class="underline"></div>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.82L5.71 21l1-1.8C7.98 18.14 10.2 17 12 17c4 0 8-3 8-8 0 0-1 2-3 2-2 0-3-2-5-2-2 0-3.5 1.5-3.5 1.5S10 9 12 9s3.5 2 3.5 2S17 10 17 8z"/></svg>
+        </div>
+        <h3>Submersible Pump Repair</h3>
+        <p>Expert repair and rewinding of submersible pumps for borewells and open wells. We restore full pressure and flow.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-4H9l3-8 3 8h-2v4z"/></svg>
+        </div>
+        <h3>Motor Rewinding</h3>
+        <p>Professional motor rewinding services for burnt or damaged coils, restoring your motor to peak efficiency.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+        </div>
+        <h3>Annual Maintenance Contract</h3>
+        <p>Scheduled preventive maintenance to keep your pumpsets running without breakdowns year-round.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+        </div>
+        <h3>Centrifugal Pump Service</h3>
+        <p>Overhauling, impeller replacement, and seal repairs for centrifugal pumps used in irrigation and industry.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25S13.24 11.25 12 11.25 9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-.75c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z"/></svg>
+        </div>
+        <h3>Starter & Panel Repair</h3>
+        <p>Diagnosis and repair of DOL starters, star-delta panels, control boxes, and wiring faults for pumpset systems.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        </div>
+        <h3>Emergency Breakdown Service</h3>
+        <p>24/7 emergency response for critical pump failures. We prioritize your urgent needs with same-day service.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose Sri Laxmi Venkateshwara?</h2>
+      <p>Trusted by hundreds of customers for fast, quality service at honest prices</p>
+      <div class="underline"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">15+</div>
+        <h4>Years of Experience</h4>
+        <p>Over a decade servicing all major pump brands across the region</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">5,000+</div>
+        <h4>Pumps Repaired</h4>
+        <p>Successfully restored thousands of pumpsets back to full operation</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">4.9?</div>
+        <h4>Customer Rating</h4>
+        <p>Consistently top-rated by our satisfied customers</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">90</div>
+        <h4>Day Warranty</h4>
+        <p>Every repair is backed by our 90-day service guarantee</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">24/7</div>
+        <h4>Emergency Line</h4>
+        <p>Round-the-clock support for urgent breakdowns</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-title">
+      <h2>How It Works</h2>
+      <p>Simple 4-step process to get your pumpset running again</p>
+      <div class="underline"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Call or Book Online</h4>
+        <p>Reach us by phone or fill out our quick service request form</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Free Inspection</h4>
+        <p>Our technician visits and diagnoses the problem at no charge</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Repair & Service</h4>
+        <p>We fix the issue using quality parts with full transparency on costs</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Test & Handover</h4>
+        <p>We run a final test, hand over with warranty, and you're all set!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-title">
+      <h2>What Our Customers Say</h2>
+      <p>Real reviews from real customers across the region</p>
+      <div class="underline"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">?????</div>
+        <p>"Our borewell submersible pump failed in the middle of summer. PumpCare came within 3 hours and had it running the same evening. Excellent, prompt service!"</p>
+        <div class="test-author">Ramesh Kumar</div>
+        <div class="test-role">Farmer, Coimbatore</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">?????</div>
+        <p>"Very professional team. They diagnosed the starter panel issue quickly, explained everything clearly, and completed the repair at a fair price. Highly recommend."</p>
+        <div class="test-author">Priya Nair</div>
+        <div class="test-role">Apartment Manager, Erode</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">?????</div>
+        <p>"We have an AMC with PumpCare for our factory pumps. They're reliable, on schedule, and have saved us from several potential breakdowns. Great value."</p>
+        <div class="test-author">S. Venkataraman</div>
+        <div class="test-role">Factory Owner, Tiruppur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="container">
+    <div class="section-title">
+      <h2>Authorised Dealer & Brands We Service</h2>
+      <p>Official dealership for VARSHA Motors — we also repair and maintain all major pumpset brands</p>
+      <div class="underline"></div>
+    </div>
+    <div class="brands-row">
+      <span class="brand-pill" style="background:#fff4e6;border-color:var(--orange);color:var(--orange-d);font-size:1rem;">? VARSHA Motors — Authorised Dealer</span>
+      <span class="brand-pill">Kirloskar</span>
+      <span class="brand-pill">CRI Pumps</span>
+      <span class="brand-pill">Grundfos</span>
+      <span class="brand-pill">Texmo</span>
+      <span class="brand-pill">Shakti</span>
+      <span class="brand-pill">V-Guard</span>
+      <span class="brand-pill">Lubi</span>
+      <span class="brand-pill">Oswal</span>
+      <span class="brand-pill">Usha</span>
+      <span class="brand-pill">KSB</span>
+      <span class="brand-pill">All Brands Welcome</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Book a Service</h2>
+      <p>Fill in the form below or call us directly — we'll get back to you within the hour</p>
+      <div class="underline"></div>
+    </div>
+    <div class="contact-wrap">
+
+      <div class="contact-info">
+        <h3>Contact Details</h3>
+
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Phone / WhatsApp</div>
+            <div class="c-val">+91 96181 28705</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val">srilaxmivenkateshwara@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Service Area</div>
+            <div class="c-val">Venkateshwar Nagar Mall</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Working Hours</div>
+            <div class="c-val">Mon–Sat: 8 AM – 7 PM</div>
+          </div>
+        </div>
+
+        <div class="emergency-badge">
+          <div class="e-dot"></div>
+          <p>24/7 Emergency Helpline: <a href="tel:+919618128705" style="color:#7d5800">+91 96181 28705</a> &nbsp;|&nbsp; VARSHA Authorised Dealer</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleSubmit(event)">
+        <h3>Request a Service Call</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" placeholder="Eg. Rajesh Kumar" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ptype">Pump Type</label>
+          <select id="ptype">
+            <option value="">-- Select Pump Type --</option>
+            <option>Submersible Pump</option>
+            <option>Centrifugal Pump</option>
+            <option>Monoblock Pump</option>
+            <option>Jet Pump</option>
+            <option>Booster Pump</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="issue">Describe the Issue</label>
+          <textarea id="issue" placeholder="E.g. Pump not starting, low pressure, motor not running..."></textarea>
+        </div>
+        <div class="field">
+          <label for="urgent">Service Type</label>
+          <select id="urgent">
+            <option>Regular Service (within 24 hrs)</option>
+            <option>Emergency (same day)</option>
+            <option>AMC Enquiry</option>
+            <option>Free Inspection</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">?? Submit Service Request</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Sri Laxmi Venkateshwara Engineering Works</strong></p>
+  <p style="margin-top:4px; color:#aac4e8; font-size:.85rem;">Pumpset Service & Repair · Authorised Dealer for VARSHA Motors</p>
+  <p style="margin-top:10px">?? <a href="tel:+919618128705">+91 96181 28705</a> &nbsp;|&nbsp; ?? Venkateshwar Nagar Mall</p>
+  <p style="margin-top:14px; font-size:.8rem; opacity:.6">© 2026 Sri Laxmi Venkateshwara Engineering Works. All rights reserved.</p>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '? Request Submitted!';
+    btn.style.background = '#27ae60';
+    setTimeout(() => {
+      btn.textContent = '?? Submit Service Request';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
